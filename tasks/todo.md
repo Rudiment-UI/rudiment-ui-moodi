@@ -15,7 +15,7 @@ Reference builds: `../rudi-notes`, `../rudi-exchange` (same stack, same auth glu
 - [x] Profile menu (name, email, Settings, Logout) + Settings dialog (name, avatar, theme)
 - [x] Rudiment UI branded favicon, apple icon, OG/Twitter card, manifest
 - [x] Document non-Rudiment pieces in `docs/custom-ui.md`
-- [x] Verify: tsc, lint, build, browser check at 1440/768/375, light and dark
+- [x] Verify: tsc, lint, build, browser check at 1440 and mobile (tablet width and dark theme not yet checked)
 - [x] Public GitHub repo `somecallmejosh/rudiment-ui-moodi`, push to `main`
 - [x] Netlify project `rudi-ui-moodi` on team `somecallmejosh`, deploy (DB auto-provisions)
 - [ ] User: link repo for continuous deploys, sign up so signed-in flows can be tested
