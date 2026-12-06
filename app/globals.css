@@ -1,0 +1,264 @@
+/* Rudiment goes in its own layer, above Tailwind's preflight and below utilities, so a
+   utility class can adjust a Rudi component when a token doesn't cover it. */
+@layer theme, base, rudiment, components, utilities;
+@import 'tailwindcss';
+@import 'rudiment-ui/styles' layer(rudiment);
+@import './theme.css';
+
+/* Expose the app's semantic roles to Tailwind utilities, e.g. bg-card, text-ink-2. */
+@theme inline {
+  --color-card: var(--mt-card);
+  --color-card-line: var(--mt-card-border);
+  --color-ink: var(--mt-text);
+  --color-ink-2: var(--mt-text-2);
+  --color-muted: var(--mt-muted);
+  --color-brand: var(--mt-blue-600);
+  --color-brand-strong: var(--mt-blue-700);
+  --color-placeholder: var(--mt-placeholder-bg);
+  --color-grid: var(--mt-grid);
+  --color-error: var(--mt-error);
+  --color-on-mood: var(--mt-on-mood);
+  --font-sans: var(--rudi-font-family-sans);
+  --shadow-mt: var(--mt-shadow);
+}
+
+/* Figma text presets (desktop sizes; preset 1 steps down on small screens as in the mobile frames). */
+@utility preset-1 {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.3px;
+  @media (width >= 48rem) {
+    font-size: 3.25rem;
+    letter-spacing: -2px;
+  }
+}
+@utility preset-2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.3px;
+}
+@utility preset-3 {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.3px;
+}
+@utility preset-4 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+@utility preset-5 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+@utility preset-6 {
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+@utility preset-6-italic {
+  font-size: 1.125rem;
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.3;
+}
+@utility preset-7 {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -0.3px;
+}
+@utility preset-8 {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+}
+@utility preset-9 {
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+html {
+  background: var(--mt-page-solid);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--mt-page);
+  background-attachment: fixed;
+  color: var(--mt-text);
+  font-family: var(--rudi-font-family-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* App-specific CSS sits in the components layer: above Rudiment, below Tailwind utilities. */
+@layer components {
+  .mt-card {
+    background: var(--mt-card);
+    border: 1px solid var(--mt-card-border);
+    border-radius: 1rem;
+  }
+
+  /* The design's dialogs fade to lavender at the bottom; the token only takes a color. */
+  .rudi-dialog {
+    background-image: var(--mt-dialog);
+  }
+
+  /* A Rudi group label promoted to the step heading in the log-mood dialog. */
+  .mt-step .rudi-radio-group__label,
+  .mt-step .rudi-checkbox-group__label,
+  .mt-step .rudi-textarea__label {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.3px;
+    color: var(--mt-text);
+    margin-block-end: 0.5rem;
+  }
+  @media (width < 48rem) {
+    .mt-step .rudi-radio-group__label,
+    .mt-step .rudi-checkbox-group__label,
+    .mt-step .rudi-textarea__label {
+      font-size: 1.5rem;
+    }
+  }
+  .mt-step .rudi-checkbox-group__description {
+    font-size: 1.125rem;
+    color: var(--mt-text-2);
+  }
+  .mt-step .rudi-radio-group__error,
+  .mt-step .rudi-checkbox-group__error,
+  .mt-step .rudi-textarea__error {
+    margin-block-start: 1rem;
+  }
+
+  /* Radio tiles: RudiRadio laid out as a bordered row, emoji on the right. */
+  .mt-tiles .rudi-radio-group__options {
+    gap: 0.75rem;
+    margin-block-start: 1.5rem;
+  }
+  .mt-tile.rudi-radio {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3.75rem;
+    padding: 0.75rem 1.25rem;
+    background: var(--mt-card);
+    border: 2px solid var(--mt-tile-border);
+    border-radius: 0.625rem;
+    cursor: pointer;
+  }
+  .mt-tile.rudi-radio:hover {
+    border-color: var(--mt-blue-200);
+  }
+  .mt-tile.rudi-radio:has(.rudi-radio__input:checked) {
+    border-color: var(--mt-blue-600);
+  }
+  .mt-tile .rudi-radio__label {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-weight: 500;
+  }
+
+  /* Feeling chips: RudiCheckbox inside RudiCheckboxGroup, laid out as wrapping bordered chips. */
+  .mt-chips__options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-block-start: 1.5rem;
+  }
+  .mt-chip.rudi-checkbox {
+    padding: 0.5rem 1rem;
+    background: var(--mt-card);
+    border: 2px solid var(--mt-tile-border);
+    border-radius: 0.625rem;
+    cursor: pointer;
+  }
+  .mt-chip.rudi-checkbox:hover {
+    border-color: var(--mt-blue-200);
+  }
+  .mt-chip.rudi-checkbox:has(.rudi-checkbox__input:checked) {
+    border-color: var(--mt-blue-600);
+  }
+
+  /* Character counter: the textarea's description, right-aligned under the field. */
+  .mt-counter .rudi-textarea__description {
+    text-align: end;
+  }
+  .mt-counter .rudi-textarea__field {
+    font-style: italic;
+  }
+  .mt-counter .rudi-textarea__field:not(:placeholder-shown) {
+    font-style: normal;
+  }
+
+  /* Profile menu header: a disabled RudiMenuItem used as a non-interactive name + email block. */
+  .mt-menu-header.rudi-menu__item {
+    opacity: 1;
+    cursor: default;
+    color: var(--mt-text);
+    padding-block-end: 0.75rem;
+  }
+  .mt-menu-header .rudi-menu__item-label {
+    font-size: 1.125rem;
+    font-weight: 500;
+  }
+
+  /* Average cards: the design's decorative arcs on the right edge. */
+  .mt-arcs {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .mt-arcs::before,
+  .mt-arcs::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.25);
+    pointer-events: none;
+  }
+  .mt-arcs::before {
+    width: 13rem;
+    height: 13rem;
+    inset-inline-end: -10.5rem;
+    top: 50%;
+    translate: 0 -50%;
+  }
+  .mt-arcs::after {
+    width: 13rem;
+    height: 13rem;
+    inset-inline-end: -11.5rem;
+    top: 60%;
+    translate: 0 -40%;
+    background: rgb(255 255 255 / 0.25);
+  }
+
+  /* Chart: hide the scrollbar track's look but keep it scrollable on small screens. */
+  .mt-chart-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--mt-track) transparent;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

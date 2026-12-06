@@ -1,0 +1,197 @@
+/*
+ * Figma tokens for the mood tracker, mapped onto Rudiment's semantic `--rudi-*` tier.
+ * This file loads after `rudiment-ui/styles`, so `:root, [data-theme]` wins over Rudiment's theme blocks.
+ * Color themes: no attribute = light (the design), data-theme="dark", data-theme="auto" (follows the OS).
+ * The design is light only; the dark roles below are derived from the same palette.
+ */
+
+:root {
+  /* Figma primitives */
+  --mt-neutral-900: #21214d;
+  --mt-neutral-600: #57577b;
+  --mt-neutral-300: #9393b7;
+  --mt-neutral-200: #cbcdd0;
+  --mt-neutral-0: #ffffff;
+  --mt-blue-700: #2a4cd5;
+  --mt-blue-600: #4865db;
+  --mt-blue-200: #c7d3f7;
+  --mt-blue-100: #e0e6fa;
+  --mt-red-700: #e60013;
+  /* Mood colors (the same in every theme: the faces and labels on them stay dark) */
+  --mt-red-300: #ff9b99;
+  --mt-indigo-200: #b8b1ff;
+  --mt-blue-300: #89caff;
+  --mt-green-300: #89e780;
+  --mt-amber-300: #ffc97c;
+  --mt-on-mood: var(--mt-neutral-900);
+}
+
+/* Light (default) semantic roles */
+:root,
+[data-theme] {
+  color-scheme: light;
+  --mt-page: linear-gradient(180deg, #f5f5ff 72.99%, #e0e0ff 100%);
+  --mt-page-solid: #f5f5ff;
+  --mt-card: var(--mt-neutral-0);
+  --mt-card-border: var(--mt-blue-100);
+  --mt-dialog: linear-gradient(180deg, #f5f5ff 72.99%, #e0e0ff 100%);
+  --mt-text: var(--mt-neutral-900);
+  --mt-text-2: var(--mt-neutral-600);
+  --mt-muted: var(--mt-neutral-300);
+  --mt-control-border: var(--mt-neutral-300);
+  --mt-tile-border: var(--mt-blue-100);
+  --mt-placeholder-bg: var(--mt-blue-100);
+  --mt-grid: color-mix(in srgb, var(--mt-blue-100) 70%, transparent);
+  --mt-track: var(--mt-blue-200);
+  --mt-error: var(--mt-red-700);
+  --mt-overlay: rgb(33 33 77 / 0.7);
+  --mt-shadow: 0 8px 24px 0 rgb(33 33 77 / 0.16);
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --mt-page: linear-gradient(180deg, #14142e 72.99%, #1d1d48 100%);
+  --mt-page-solid: #14142e;
+  --mt-card: #1e1e44;
+  --mt-card-border: #2e2e5e;
+  --mt-dialog: linear-gradient(180deg, #1e1e44 72.99%, #26265a 100%);
+  --mt-text: #f5f5ff;
+  --mt-text-2: #c4c4e0;
+  --mt-muted: #9393b7;
+  --mt-control-border: #5a5a8a;
+  --mt-tile-border: #34346a;
+  --mt-placeholder-bg: #2a2a5a;
+  --mt-grid: #2a2a58;
+  --mt-track: #3a3a70;
+  --mt-error: #ff6b78;
+  --mt-overlay: rgb(5 5 20 / 0.75);
+  --mt-shadow: 0 8px 24px 0 rgb(0 0 0 / 0.4);
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-theme='auto'] {
+    color-scheme: dark;
+    --mt-page: linear-gradient(180deg, #14142e 72.99%, #1d1d48 100%);
+    --mt-page-solid: #14142e;
+    --mt-card: #1e1e44;
+    --mt-card-border: #2e2e5e;
+    --mt-dialog: linear-gradient(180deg, #1e1e44 72.99%, #26265a 100%);
+    --mt-text: #f5f5ff;
+    --mt-text-2: #c4c4e0;
+    --mt-muted: #9393b7;
+    --mt-control-border: #5a5a8a;
+    --mt-tile-border: #34346a;
+    --mt-placeholder-bg: #2a2a5a;
+    --mt-grid: #2a2a58;
+    --mt-track: #3a3a70;
+    --mt-error: #ff6b78;
+    --mt-overlay: rgb(5 5 20 / 0.75);
+    --mt-shadow: 0 8px 24px 0 rgb(0 0 0 / 0.4);
+  }
+}
+
+/* Rudiment semantic + component tokens, derived from the roles above in every theme. */
+:root,
+[data-theme] {
+  --rudi-font-family-sans: var(--font-reddit-sans), ui-sans-serif, system-ui, sans-serif;
+  --rudi-font-family-display: var(--rudi-font-family-sans);
+
+  --rudi-color-brand-primary: var(--mt-blue-600);
+  --rudi-color-brand-primary-hover: var(--mt-blue-700);
+  --rudi-color-brand-primary-active: var(--mt-blue-700);
+  --rudi-color-text-on-brand: var(--mt-neutral-0);
+  --rudi-color-text-default: var(--mt-text);
+  --rudi-color-text-subtle: var(--mt-text-2);
+  --rudi-color-background-surface-base: var(--mt-card);
+  --rudi-color-background-surface: var(--mt-card);
+  --rudi-color-background-surface-raised: var(--mt-card);
+  --rudi-color-background-surface-overlay: var(--mt-overlay);
+  --rudi-color-border-default: var(--mt-card-border);
+  --rudi-color-border-control: var(--mt-control-border);
+  --rudi-color-border-focus: var(--mt-blue-600);
+  --rudi-color-border-error: var(--mt-error);
+  --rudi-color-feedback-error: var(--mt-error);
+  --rudi-color-feedback-error-text: var(--mt-error);
+  --rudi-color-link: var(--mt-blue-600);
+
+  --rudi-component-button-radius: 0.625rem;
+  --rudi-component-button-height-md: 3.25rem;
+  --rudi-component-button-font-size-md: 1.25rem;
+  --rudi-component-button-font-weight: 500;
+  --rudi-component-button-padding-x-md: 2rem;
+  --rudi-component-button-secondary-bg: var(--mt-card);
+  --rudi-component-button-secondary-text: var(--mt-text);
+  --rudi-component-button-secondary-border: var(--mt-control-border);
+
+  --rudi-component-input-height: 3rem;
+  --rudi-component-input-radius: 0.625rem;
+  --rudi-component-input-padding-x: 1rem;
+  --rudi-component-input-font-size: 1.125rem;
+  --rudi-component-input-bg: var(--mt-card);
+  --rudi-component-input-text: var(--mt-text);
+  --rudi-component-input-border: var(--mt-control-border);
+  --rudi-component-input-hover-border: var(--mt-text-2);
+  --rudi-component-input-label-color: var(--mt-text);
+  --rudi-component-input-label-font-weight: 400;
+  --rudi-component-input-placeholder-color: var(--mt-text-2);
+  --rudi-component-input-error-text-color: var(--mt-error);
+  --rudi-component-input-error-font-size: 0.75rem;
+
+  --rudi-component-textarea-bg: var(--mt-card);
+  --rudi-component-textarea-radius: 0.625rem;
+  --rudi-component-textarea-border: var(--mt-control-border);
+  --rudi-component-textarea-min-height: 9.375rem;
+  --rudi-component-textarea-font-size: 1.125rem;
+  --rudi-component-textarea-placeholder-color: var(--mt-text-2);
+  --rudi-component-textarea-error-text-color: var(--mt-error);
+  --rudi-component-textarea-description-color: var(--mt-text-2);
+  --rudi-component-textarea-description-font-size: 0.75rem;
+
+  --rudi-component-radio-control-border: var(--mt-blue-200);
+  --rudi-component-radio-selected-border: var(--mt-blue-600);
+  --rudi-component-radio-dot-color: var(--mt-blue-600);
+  --rudi-component-radio-label-color: var(--mt-text);
+  --rudi-component-radio-label-font-size: 1.25rem;
+  --rudi-component-radio-group-error-color: var(--mt-error);
+  --rudi-component-radio-group-error-font-size: 0.9375rem;
+
+  --rudi-component-checkbox-control-border: var(--mt-blue-200);
+  --rudi-component-checkbox-checked-bg: var(--mt-blue-600);
+  --rudi-component-checkbox-checked-border: var(--mt-blue-600);
+  --rudi-component-checkbox-label-color: var(--mt-text);
+  --rudi-component-checkbox-label-font-size: 1.125rem;
+  --rudi-component-checkbox-group-error-color: var(--mt-error);
+  --rudi-component-checkbox-group-error-font-size: 0.9375rem;
+
+  --rudi-component-dialog-bg: var(--mt-card);
+  --rudi-component-dialog-radius: 1rem;
+  --rudi-component-dialog-padding: 2.5rem;
+  --rudi-component-dialog-max-width-md: 37.5rem;
+  --rudi-component-dialog-overlay-bg: var(--mt-overlay);
+  --rudi-component-dialog-title-color: var(--mt-text);
+  --rudi-component-dialog-title-font-size: 2rem;
+  --rudi-component-dialog-title-font-weight: 700;
+  --rudi-component-dialog-title-line-height: 1.4;
+  --rudi-component-dialog-body-color: var(--mt-text-2);
+
+  --rudi-component-menu-popover-bg: var(--mt-card);
+  --rudi-component-menu-popover-radius: 0.5rem;
+  --rudi-component-menu-popover-shadow: var(--mt-shadow);
+  --rudi-component-menu-popover-border: var(--mt-card-border);
+  --rudi-component-menu-item-text: var(--mt-text);
+  --rudi-component-menu-item-icon-color: var(--mt-text);
+  --rudi-component-menu-item-description-color: var(--mt-muted);
+  --rudi-component-menu-item-hover-bg: var(--mt-blue-100);
+  --rudi-component-menu-separator-color: var(--mt-blue-100);
+
+  --rudi-component-avatar-bg: var(--mt-neutral-300);
+  --rudi-component-avatar-text: var(--mt-neutral-0);
+
+  --rudi-component-toast-radius: 0.625rem;
+
+  --rudi-component-brand-mark-size-md: 2.5rem;
+  --rudi-component-brand-gap: 1rem;
+  --rudi-component-brand-name-color: var(--mt-text);
+  --rudi-component-brand-name-font-size-md: 1.3125rem;
+  --rudi-component-brand-name-font-weight: 700;
+}
